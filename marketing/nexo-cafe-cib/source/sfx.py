@@ -114,6 +114,30 @@ def scribble():
     return y * np.sin(np.pi * t) ** 0.5 * 0.5
 
 
+def mouse_click():
+    """Soft mouse click: muffled press + lighter release ~70 ms later."""
+    def part(f, g):
+        n = int(0.03 * SR)
+        nz = svf_sweep(rng.standard_normal(n), f, f * 0.8, q=0.5) * env(n, 0.0003, 0.0035)
+        body = tone(f * 0.45, f * 0.4, 0.03, 0.006) * 0.4
+        return g * (nz + body)
+    out = np.zeros(int(0.12 * SR))
+    a = part(2200, 1.0); b = part(2600, 0.55)
+    out[: len(a)] += a
+    o = int(0.07 * SR); out[o:o + len(b)] += b
+    return out
+
+
+def soft_whoosh(dur=0.75):
+    """Airy, low-key transition: wide band, low sweep, slow attack."""
+    n = int(dur * SR)
+    t = np.linspace(0, 1, n)
+    shape = np.sin(np.pi * t) ** 2.2
+    sweep = np.sin(np.pi * t) ** 0.7
+    y = svf_sweep(rng.standard_normal(n), 160, 1300, q=1.5, curve=sweep)
+    return y * shape
+
+
 def build(version):
     track = np.zeros(int(DUR * SR) + SR)
 
@@ -121,60 +145,23 @@ def build(version):
         o = int(t * SR)
         track[o:o + len(s)] += g * s[: len(track) - o]
 
-    # scene transitions (whoosh centred on each cut)
-    for t in (4.2, 8.6, 13.4, 20.4, 27.2, 33.8):
-        at(t - 0.32, whoosh(0.55), 0.55)
-    at(40.0, whoosh(0.8, 200, 3000), 0.7)            # reveal of end card
+    # soft transitions, centred on each scene cut
+    for t in (4.2, 8.6, 13.4, 20.4, 27.2, 33.8, 40.3):
+        at(t - 0.4, soft_whoosh(), 0.35)
 
-    # S1
-    at(0.15, pop(700, 260), 0.6)                      # cup
-    at(0.8, tick(), 0.6)                              # "Un café" / "قهوة الصباح"
-    at(2.05, impact(), 0.85)                          # 50 DA slam
-    # S2
-    at(4.4, tick(), 0.5); at(4.8, tick(), 0.5)
-    at(5.35, whoosh(0.6, 500, 5000, 0.4), 0.5)        # card flies in
-    at(6.6, pop(), 0.5)                               # SATIM chip
-    # S3 words + question mark
-    nwords = 10 if version == "fr" else 9
-    for i in range(nwords):
-        at(9.1 + i * 0.17, tick(), 0.45)
-    at(10.9, boing(), 0.55)
-    # S4 app
-    at(13.5, pop(), 0.5)
-    at(13.75, whoosh(0.7, 250, 2500, 0.5), 0.5)       # phone slides up
-    at(15.0, tick(), 0.4)
-    at(15.6, click(), 1.6)                            # tap CIB
-    at(17.6, tick(), 0.4)
-    at(17.8, pop(), 0.45)                             # total chip
-    at(18.3, click(), 1.6)                            # tap Commander
-    # S5 POS
-    at(20.5, pop(), 0.5)
-    at(21.4, pop(), 0.45)
-    at(21.55, whoosh(0.5, 400, 4000, 0.4), 0.45)
-    at(23.0, ding(), 0.8)                             # paid online
-    at(23.15, whoosh(0.5, 400, 4000, 0.4), 0.45)
-    at(25.05, impact(), 0.9)                          # 0 DA stamp
-    # S6 twist
-    at(28.7, scribble(), 0.6)                         # strike-through
-    at(29.9, tick(), 0.5)
-    at(31.0, pop(600, 220), 0.6)
-    # S7 options + stamp
-    for i in range(3):
-        at(35.0 + i * 0.45, pop(800 + i * 120, 300), 0.45)
-    at(37.85, impact(), 0.9)                          # "Sans cash" stamp
-    # S8 end card
-    at(40.75, pop(500, 180), 0.7)                     # logo
-    at(41.6, tick(), 0.5)
-    at(41.95, whoosh(0.55, 400, 4500, 0.4), 0.45)     # card 1
-    at(42.2, whoosh(0.55, 400, 4500, 0.4), 0.45)      # card 2
-    at(42.8, chime(), 0.6)
+    at(2.05, impact(), 0.35)           # "50 DA" lands
+    at(15.6, mouse_click(), 0.55)      # click CIB / Edahabia
+    at(18.3, mouse_click(), 0.55)      # click "Commander"
+    at(23.0, ding(), 0.45)             # paid online
+    at(25.05, impact(), 0.4)           # "0 DA en especes" stamp
+    at(37.85, impact(), 0.35)          # "Sans cash" stamp
+    at(42.8, chime(), 0.35)            # end card
 
     track = track[: int(DUR * SR)]
-    # gentle fade-out and soft limiter
     fo = int(0.8 * SR)
     track[-fo:] *= np.linspace(1, 0, fo)
-    track = np.tanh(1.6 * track) / np.tanh(1.6)
-    track *= 0.66 / max(1e-9, np.abs(track).max())
+    track = np.tanh(1.3 * track) / np.tanh(1.3)
+    track *= 0.55 / max(1e-9, np.abs(track).max())
     return track
 
 
