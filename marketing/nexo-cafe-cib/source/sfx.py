@@ -174,7 +174,7 @@ def build(version):
     fo = int(0.8 * SR)
     track[-fo:] *= np.linspace(1, 0, fo)
     track = np.tanh(1.6 * track) / np.tanh(1.6)
-    track *= 0.8 / max(1e-9, np.abs(track).max())
+    track *= 0.66 / max(1e-9, np.abs(track).max())
     return track
 
 
