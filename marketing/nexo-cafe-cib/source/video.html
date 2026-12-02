@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<style>
+:root{--bg:#FFF5EF;--p:#E2451B;--p2:#F26B3A;--ink:#1A1210;--mute:#7A6A63;--g:#12935B;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink)}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55}
+.scene{position:absolute;inset:0;opacity:0}
+.c{position:absolute;left:0;right:0;text-align:center}
+.pill{display:inline-block;padding:14px 30px;border-radius:999px;background:var(--p);color:#fff;font-weight:800;font-size:30px;letter-spacing:4px}
+.pill.ghost{background:#fff;color:var(--p);border:3px dashed var(--p)}
+.h1{font-weight:900;font-size:104px;line-height:1.02;letter-spacing:-3px}
+.h2{font-weight:800;font-size:76px;line-height:1.08;letter-spacing:-2px}
+.h3{font-weight:600;font-size:52px;line-height:1.2;color:var(--mute)}
+.red{color:var(--p)}
+.mark{position:relative;display:inline-block}
+.mark i{position:absolute;left:-8px;right:-8px;bottom:6px;height:28px;background:#FFC9B3;z-index:-1;border-radius:8px;transform-origin:left}
+.word{display:inline-block}
+.shot{position:absolute;border-radius:28px;overflow:hidden;box-shadow:0 30px 80px rgba(120,40,10,.22);background:#fff}
+.shot img{display:block;width:100%}
+.chip{position:absolute;padding:16px 28px;border-radius:999px;font-weight:800;font-size:34px;background:#fff;box-shadow:0 12px 30px rgba(120,40,10,.15);white-space:nowrap}
+.ring{position:absolute;border:8px solid var(--p);border-radius:26px;box-shadow:0 0 0 12px rgba(226,69,27,.18)}
+.tap{position:absolute;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;background:rgba(226,69,27,.35);border:5px solid var(--p)}
+.stamp{position:absolute;border:10px solid var(--g);color:var(--g);border-radius:28px;font-weight:900;text-transform:uppercase;text-align:center;background:rgba(255,255,255,.85)}
+.opt{position:absolute;left:110px;right:110px;height:200px;background:#fff;border:4px dashed var(--p);border-radius:44px;display:flex;align-items:center;gap:40px;padding:0 44px}
+.opt .ic{width:130px;height:130px;border-radius:50%;background:#FDE7DD;display:flex;align-items:center;justify-content:center;flex:none}
+.opt b{display:block;font-size:56px;font-weight:900;letter-spacing:-1px}
+.opt span{font-size:34px;color:var(--mute);font-weight:500}
+</style></head>
+<body><div id="stage">
+  <div class="blob" id="b1" style="width:700px;height:700px;background:#FFD2BE;left:-250px;top:-150px"></div>
+  <div class="blob" id="b2" style="width:800px;height:800px;background:#FFE3C2;right:-300px;bottom:-200px"></div>
+
+  <!-- S1 : un café, 50 DA -->
+  <div class="scene" id="s1">
+    <svg id="cup" style="position:absolute;left:340px;top:420px" width="400" height="440" viewBox="0 0 400 440">
+      <g id="steam" fill="none" stroke="#E2451B" stroke-width="14" stroke-linecap="round" opacity=".55">
+        <path class="st" d="M140 120 C110 90 170 70 140 30"/><path class="st" d="M200 120 C170 90 230 70 200 20"/><path class="st" d="M260 120 C230 90 290 70 260 30"/>
+      </g>
+      <path d="M70 170 H310 V290 C310 360 260 400 190 400 C120 400 70 360 70 290 Z" fill="#E2451B"/>
+      <path d="M310 200 C380 200 380 300 305 300" fill="none" stroke="#E2451B" stroke-width="26"/>
+      <rect x="70" y="170" width="240" height="34" fill="#B9330F"/>
+      <ellipse cx="190" cy="420" rx="170" ry="16" fill="#E9C9BA"/>
+    </svg>
+    <div class="c h2" id="s1a" style="top:950px">Un café.</div>
+    <div class="c" id="s1b" style="top:1060px"><span style="font-weight:900;font-size:250px;letter-spacing:-8px" class="red">50&nbsp;DA</span></div>
+  </div>
+
+  <!-- S2 : payé en ligne par CIB -->
+  <div class="scene" id="s2">
+    <div class="c h1" id="s2a" style="top:420px">Payé<br>en ligne</div>
+    <div class="c h2" id="s2b" style="top:660px">par <span class="mark red">carte CIB<i id="s2m"></i></span></div>
+    <svg id="card" style="position:absolute;left:190px;top:880px" width="700" height="440" viewBox="0 0 700 440">
+      <defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1D4E9E"/><stop offset="1" stop-color="#0E2D63"/></linearGradient></defs>
+      <rect width="700" height="440" rx="40" fill="url(#cg)"/>
+      <rect x="60" y="150" width="110" height="84" rx="14" fill="#E9C46A"/>
+      <path d="M60 192 H170 M115 150 V234" stroke="#B48A2C" stroke-width="5"/>
+      <text x="60" y="110" fill="#fff" font-family="Inter" font-weight="900" font-size="64">CIB</text>
+      <text x="640" y="110" fill="#F5C542" font-family="Inter" font-weight="800" font-size="40" text-anchor="end">EDAHABIA</text>
+      <text x="60" y="330" fill="#fff" font-family="Inter" font-weight="600" font-size="46" letter-spacing="6" opacity=".9">•••• •••• •••• 2026</text>
+      <text x="60" y="395" fill="#fff" font-family="Inter" font-weight="500" font-size="30" opacity=".7">Paiement en ligne</text>
+    </svg>
+    <div class="chip" id="s2c" style="left:250px;top:1380px">Sécurisé par SATIM</div>
+  </div>
+
+  <!-- S3 : la question -->
+  <div class="scene" id="s3">
+    <div class="c h3" id="s3a" style="top:330px">Est-ce vraiment…</div>
+    <div class="c h1" style="top:440px">
+      <span class="word" id="w1">le</span> <span class="word" id="w2">premier</span><br>
+      <span class="word red" id="w3">café</span> <span class="word" id="w4">payé</span><br>
+      <span class="word" id="w5">en</span> <span class="word" id="w6">ligne</span><br>
+      <span class="word" id="w7">par</span> <span class="word red" id="w8">CIB</span>
+    </div>
+    <div class="c red" id="q" style="top:880px;font-weight:900;font-size:560px;line-height:1">?</div>
+  </div>
+
+  <!-- S4 : l'app -->
+  <div class="scene" id="s4">
+    <div class="c" id="s4p" style="top:150px"><span class="pill">ÉTAPE 1 · L'APP</span></div>
+    <div class="c h2" id="s4t" style="top:250px;font-size:66px">Je choisis <span class="red">CIB / Edahabia</span></div>
+    <div id="phone" style="position:absolute;left:262px;top:420px;width:556px;height:1163px;border-radius:72px;background:#1A1210;padding:18px;box-shadow:0 40px 90px rgba(80,20,0,.3)">
+      <div style="position:relative;width:520px;height:1127px;border-radius:56px;overflow:hidden">
+        <img src="assets/app.jpg" style="width:520px;display:block">
+        <div class="ring" id="r1" style="left:22px;top:572px;width:476px;height:108px"></div>
+        <div class="tap" id="t1" style="left:457px;top:624px"></div>
+        <div class="ring" id="r2" style="left:20px;top:1012px;width:480px;height:90px"></div>
+        <div class="tap" id="t2" style="left:260px;top:1056px"></div>
+      </div>
+    </div>
+    <div class="chip" id="s4c" style="left:60px;top:1290px;color:var(--p)">Total : 50 DA</div>
+  </div>
+
+  <!-- S5 : la caisse -->
+  <div class="scene" id="s5">
+    <div class="c" id="s5p" style="top:150px"><span class="pill">ÉTAPE 2 · LA CAISSE</span></div>
+    <div class="c h2" id="s5t" style="top:250px;font-size:66px">Vraie commande.<br><span class="red">Vraie caisse.</span></div>
+    <div class="chip" id="c1" style="left:60px;top:520px">13:04 · Commande reçue</div>
+    <div class="shot" id="i1" style="left:30px;top:610px;width:1020px"><img src="assets/pos_pending_row2.jpg"></div>
+    <div class="chip" id="c2" style="left:60px;top:850px;color:#fff;background:var(--g)">13:06 · Payée en ligne ✓</div>
+    <div class="shot" id="i2" style="left:30px;top:940px;width:1020px"><img src="assets/pos_paid_banner.jpg"></div>
+    <div class="stamp" id="stp" style="left:190px;top:1290px;width:700px;padding:30px 0;font-size:84px;line-height:1">0 DA<br><span style="font-size:52px">en espèces</span></div>
+  </div>
+
+  <!-- S6 : le twist -->
+  <div class="scene" id="s6">
+    <div class="c h2" id="s6a" style="top:330px;color:var(--mute)">Peut-être pas<br><span class="mark" style="color:var(--ink)">le premier<i id="strike" style="bottom:42%;height:12px;background:var(--p)"></i></span> café<br>payé en ligne…</div>
+    <div class="c h2" id="s6b" style="top:800px">Mais pour beaucoup<br>d'entre vous,</div>
+    <div class="c h1" id="s6c" style="top:1020px">ce sera la<br><span class="mark red">première fois.<i id="s6m"></i></span></div>
+  </div>
+
+  <!-- S7 : café, repas, 3 options -->
+  <div class="scene" id="s7">
+    <div class="c h2" id="s7a" style="top:170px">Votre café. <span class="red">Votre repas.</span></div>
+    <div class="c h3" id="s7b" style="top:270px;color:var(--ink);font-weight:700">Payés en ligne par CIB.</div>
+    <div class="opt" id="o1" style="top:420px"><div class="ic">
+      <svg width="90" height="90" viewBox="0 0 90 90"><circle cx="45" cy="45" r="30" fill="#fff" stroke="#E2451B" stroke-width="6"/><path d="M33 52 L45 26 L57 52 Z" fill="#F5B041" stroke="#E2451B" stroke-width="4" stroke-linejoin="round"/><circle cx="44" cy="44" r="3.5" fill="#E2451B"/><path d="M8 20 V70 M82 20 V70" stroke="#E2451B" stroke-width="6" stroke-linecap="round"/></svg>
+    </div><div><b>Sur place</b><span>Servi à votre table</span></div></div>
+    <div class="opt" id="o2" style="top:660px"><div class="ic">
+      <svg width="90" height="90" viewBox="0 0 90 90"><path d="M18 32 H72 L68 80 H22 Z" fill="#E8C9A8" stroke="#E2451B" stroke-width="6" stroke-linejoin="round"/><path d="M33 32 V24 A12 12 0 0 1 57 24 V32" fill="none" stroke="#E2451B" stroke-width="6"/></svg>
+    </div><div><b>À emporter</b><span>À récupérer au comptoir</span></div></div>
+    <div class="opt" id="o3" style="top:900px"><div class="ic">
+      <svg width="96" height="90" viewBox="0 0 96 90"><circle cx="22" cy="66" r="12" fill="none" stroke="#E2451B" stroke-width="6"/><circle cx="74" cy="66" r="12" fill="none" stroke="#E2451B" stroke-width="6"/><path d="M22 66 H50 L62 40 H76 M62 40 L74 66" fill="none" stroke="#E2451B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><rect x="14" y="30" width="34" height="26" rx="5" fill="#E2451B"/></svg>
+    </div><div><b>Livré chez vous</b><span>Directement à la maison</span></div></div>
+    <div class="stamp" id="s7s" style="left:240px;top:1190px;width:600px;padding:26px 0;font-size:90px;border-color:var(--p);color:var(--p)">Sans cash.</div>
+  </div>
+
+  <!-- S8 : end card -->
+  <div class="scene" id="s8" style="background:var(--p)">
+    <svg id="crown" style="position:absolute;left:430px;top:430px" width="220" height="150" viewBox="0 0 220 150"><path d="M15 130 L30 30 L75 80 L110 10 L145 80 L190 30 L205 130 Z" fill="#FFC23A" stroke="#fff" stroke-width="8" stroke-linejoin="round"/></svg>
+    <div class="c" id="logo" style="top:600px;color:#fff;font-weight:900;font-size:190px;line-height:.9;letter-spacing:-6px">NEXO<br>PIZZA</div>
+    <div class="c" id="s8a" style="top:1010px;color:#fff;font-weight:800;font-size:60px;letter-spacing:-1px">Commandez dans l'app.<br>Payez par CIB.</div>
+    <div class="c" id="s8b" style="top:1200px"><span style="display:inline-block;padding:18px 34px;border-radius:999px;background:#fff;color:var(--p);font-weight:800;font-size:36px">CIB · Edahabia · Sécurisé par SATIM</span></div>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const EO='cubic-bezier(.2,.8,.2,1)', BK='cubic-bezier(.34,1.56,.64,1)', EI='cubic-bezier(.6,0,.8,.4)';
+function A(sel,kf,start,dur,ease=EO,fill='both',iter=1){
+  const el=typeof sel==='string'?$(sel):sel;
+  el.animate(kf,{delay:start*1000,duration:dur*1000,easing:ease,fill,iterations:iter});
+}
+const fadeUp=(s,t,d=.6,y=60)=>A(s,[{opacity:0,transform:`translateY(${y}px)`},{opacity:1,transform:'none'}],t,d);
+const pop=(s,t,d=.55)=>A(s,[{opacity:0,transform:'scale(.4)'},{opacity:1,transform:'scale(1)'}],t,d,BK);
+function scene(id,a,b){ A(id,[{opacity:0},{opacity:1}],a,.35,'linear','both');
+  A(id,[{opacity:1,transform:'none'},{opacity:0,transform:'scale(1.04)'}],b-.35,.35,EI,'forwards'); }
+
+// background blobs drift
+A('#b1',[{transform:'translate(0,0)'},{transform:'translate(220px,380px)'},{transform:'translate(0,0)'}],0,14,'ease-in-out','both',Infinity);
+A('#b2',[{transform:'translate(0,0)'},{transform:'translate(-260px,-420px)'},{transform:'translate(0,0)'}],0,17,'ease-in-out','both',Infinity);
+
+// S1 0 – 4.2
+scene('#s1',0,4.2);
+pop('#cup',.15,.7);
+document.querySelectorAll('.st').forEach((p,i)=>A(p,[{transform:'translateY(14px)',opacity:0},{opacity:1,offset:.4},{transform:'translateY(-24px)',opacity:0}],.2+i*.3,1.6,'ease-in-out','both',Infinity));
+fadeUp('#s1a',.8);
+A('#s1b',[{opacity:0,transform:'scale(2.4) rotate(-8deg)'},{opacity:1,transform:'scale(1) rotate(-3deg)'}],1.7,.5,BK);
+
+// S2 4.2 – 8.6
+scene('#s2',4.2,8.6);
+fadeUp('#s2a',4.4);
+fadeUp('#s2b',4.8);
+A('#s2m',[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],5.3,.5);
+A('#card',[{opacity:0,transform:'translateX(700px) rotate(25deg)'},{opacity:1,transform:'translateX(0) rotate(-6deg)'}],5.4,.9,BK);
+A('#card',[{transform:'translateY(0) rotate(-6deg)'},{transform:'translateY(-18px) rotate(-4deg)'},{transform:'translateY(0) rotate(-6deg)'}],6.3,2,'ease-in-out','forwards',Infinity);
+pop('#s2c',6.6);
+
+// S3 8.6 – 13.4
+scene('#s3',8.6,13.4);
+fadeUp('#s3a',8.7,.5,30);
+['#w1','#w2','#w3','#w4','#w5','#w6','#w7','#w8'].forEach((w,i)=>A(w,[{opacity:0,transform:'translateY(50px) scale(.8)'},{opacity:1,transform:'none'}],9.1+i*.17,.45,BK));
+A('#q',[{opacity:0,transform:'scale(0) rotate(-40deg)'},{opacity:1,transform:'scale(1) rotate(8deg)'}],10.6,.7,BK);
+A('#q',[{transform:'scale(1) rotate(8deg)'},{transform:'scale(1.06) rotate(-6deg)'},{transform:'scale(1) rotate(8deg)'}],11.3,1.1,'ease-in-out','forwards',Infinity);
+
+// S4 13.4 – 20.4
+scene('#s4',13.4,20.4);
+pop('#s4p',13.5);
+fadeUp('#s4t',13.7);
+A('#phone',[{opacity:0,transform:'translateY(500px) rotate(6deg)'},{opacity:1,transform:'none'}],13.8,.9,EO);
+A('#r1',[{opacity:0,transform:'scale(1.25)'},{opacity:1,transform:'scale(1)'}],15.0,.45,BK);
+A('#r1',[{opacity:1},{opacity:0}],17.4,.3,'linear','forwards');
+A('#t1',[{opacity:0,transform:'scale(.2)'},{opacity:1,transform:'scale(1)',offset:.3},{opacity:0,transform:'scale(1.8)'}],15.6,.8,EO);
+A('#r2',[{opacity:0,transform:'scale(1.25)'},{opacity:1,transform:'scale(1)'}],17.6,.45,BK);
+A('#t2',[{opacity:0,transform:'scale(.2)'},{opacity:1,transform:'scale(1)',offset:.3},{opacity:0,transform:'scale(1.8)'}],18.3,.8,EO);
+A('#s4c',[{opacity:0,transform:'translateX(-300px) rotate(-8deg)'},{opacity:1,transform:'rotate(-5deg)'}],17.8,.6,BK);
+
+// S5 20.4 – 27.2
+scene('#s5',20.4,27.2);
+pop('#s5p',20.5);
+fadeUp('#s5t',20.7);
+pop('#c1',21.4);
+A('#i1',[{opacity:0,transform:'translateX(-1100px)'},{opacity:1,transform:'none'}],21.6,.7);
+pop('#c2',23.0);
+A('#i2',[{opacity:0,transform:'translateX(1100px)'},{opacity:1,transform:'none'}],23.2,.7);
+A('#stp',[{opacity:0,transform:'scale(3) rotate(-20deg)'},{opacity:1,transform:'scale(1) rotate(-7deg)'}],24.6,.45,'cubic-bezier(.5,0,.75,0)');
+A('#stage',[{transform:'none'},{transform:'translate(10px,-8px)'},{transform:'translate(-8px,6px)'},{transform:'none'}],25.05,.25,'linear','forwards');
+
+// S6 27.2 – 33.8
+scene('#s6',27.2,33.8);
+fadeUp('#s6a',27.4);
+A('#strike',[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],28.7,.45);
+fadeUp('#s6b',29.9);
+A('#s6c',[{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'scale(1)'}],31.0,.6,BK);
+A('#s6m',[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],31.6,.5);
+
+// S7 33.8 – 40.4
+scene('#s7',33.8,40.4);
+fadeUp('#s7a',34.0);
+fadeUp('#s7b',34.4);
+['#o1','#o2','#o3'].forEach((o,i)=>A(o,[{opacity:0,transform:'translateX(900px)'},{opacity:1,transform:'none'}],35.0+i*.45,.7,BK));
+A('#s7s',[{opacity:0,transform:'scale(3) rotate(15deg)'},{opacity:1,transform:'scale(1) rotate(-6deg)'}],37.4,.45,'cubic-bezier(.5,0,.75,0)');
+
+// S8 40.4 – 45
+A('#s8',[{opacity:0,clipPath:'circle(0% at 50% 50%)'},{opacity:1,clipPath:'circle(80% at 50% 50%)'}],40.2,.7,EO);
+A('#crown',[{opacity:0,transform:'translateY(-200px) rotate(-30deg)'},{opacity:1,transform:'none'}],40.8,.7,BK);
+pop('#logo',40.9,.7);
+fadeUp('#s8a',41.6);
+pop('#s8b',42.2);
+
+window.DURATION=45;
+window.seek=t=>{document.getAnimations().forEach(a=>{a.pause();a.currentTime=t*1000});};
+window.seek(0);
+</script>
+</body></html>
