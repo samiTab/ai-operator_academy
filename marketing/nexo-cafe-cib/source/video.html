@@ -128,11 +128,11 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-f
   </div>
 
   <!-- S8 : end card -->
-  <div class="scene" id="s8" style="background:var(--p)">
-    <svg id="crown" style="position:absolute;left:430px;top:430px" width="220" height="150" viewBox="0 0 220 150"><path d="M15 130 L30 30 L75 80 L110 10 L145 80 L190 30 L205 130 Z" fill="#FFC23A" stroke="#fff" stroke-width="8" stroke-linejoin="round"/></svg>
-    <div class="c" id="logo" style="top:600px;color:#fff;font-weight:900;font-size:190px;line-height:.9;letter-spacing:-6px">NEXO<br>PIZZA</div>
-    <div class="c" id="s8a" style="top:1010px;color:#fff;font-weight:800;font-size:60px;letter-spacing:-1px">Commandez dans l'app.<br>Payez par CIB.</div>
-    <div class="c" id="s8b" style="top:1200px"><span style="display:inline-block;padding:18px 34px;border-radius:999px;background:#fff;color:var(--p);font-weight:800;font-size:36px">CIB · Edahabia · Sécurisé par SATIM</span></div>
+  <div class="scene" id="s8" style="background:radial-gradient(circle at 50% 40%,#FFE9D6 0%,#FFF5EF 60%)">
+    <div id="rays" style="position:absolute;left:50%;top:700px;width:1800px;height:1800px;margin:-900px 0 0 -900px;border-radius:50%;background:repeating-conic-gradient(rgba(255,194,58,.22) 0 10deg,transparent 10deg 20deg);-webkit-mask-image:radial-gradient(circle,#000 25%,transparent 68%);mask-image:radial-gradient(circle,#000 25%,transparent 68%)"></div>
+    <img id="logo" src="assets/nexo-logo.png" style="position:absolute;left:290px;top:380px;width:500px">
+    <div class="c" id="s8a" style="top:1010px;font-weight:900;font-size:64px;line-height:1.1;letter-spacing:-1.5px">Commandez dans l'app.<br><span class="red">Payez par CIB.</span></div>
+    <div class="c" id="s8b" style="top:1210px"><span style="display:inline-block;padding:18px 34px;border-radius:999px;background:var(--p);color:#fff;font-weight:800;font-size:36px">CIB · Edahabia · Sécurisé par SATIM</span></div>
   </div>
 </div>
 
@@ -215,8 +215,9 @@ A('#s7s',[{opacity:0,transform:'scale(3) rotate(15deg)'},{opacity:1,transform:'s
 
 // S8 40.4 – 45
 A('#s8',[{opacity:0,clipPath:'circle(0% at 50% 50%)'},{opacity:1,clipPath:'circle(80% at 50% 50%)'}],40.2,.7,EO);
-A('#crown',[{opacity:0,transform:'translateY(-200px) rotate(-30deg)'},{opacity:1,transform:'none'}],40.8,.7,BK);
-pop('#logo',40.9,.7);
+A('#rays',[{opacity:0,transform:'rotate(0deg) scale(.6)'},{opacity:1,transform:'rotate(40deg) scale(1)'}],40.5,4.5,'cubic-bezier(.2,.6,.3,1)');
+A('#logo',[{opacity:0,transform:'scale(.2) rotate(-14deg)'},{opacity:1,transform:'scale(1) rotate(0deg)'}],40.7,.8,BK);
+A('#logo',[{transform:'scale(1)'},{transform:'scale(1.04)'},{transform:'scale(1)'}],41.5,1.6,'ease-in-out','forwards',Infinity);
 fadeUp('#s8a',41.6);
 pop('#s8b',42.2);
 
