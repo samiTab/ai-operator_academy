@@ -71,9 +71,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-f
       <span class="word" id="w1">le</span> <span class="word" id="w2">premier</span><br>
       <span class="word red" id="w3">café</span> <span class="word" id="w4">payé</span><br>
       <span class="word" id="w5">en</span> <span class="word" id="w6">ligne</span><br>
-      <span class="word" id="w7">par</span> <span class="word red" id="w8">CIB</span>
+      <span class="word" id="w7">par</span> <span class="word red" id="w8">CIB</span><br>
+      <span class="word" id="w9">en</span> <span class="word red" id="w10">Algérie</span>
     </div>
-    <div class="c red" id="q" style="top:880px;font-weight:900;font-size:560px;line-height:1">?</div>
+    <div class="c red" id="q" style="top:990px;font-weight:900;font-size:560px;line-height:1">?</div>
   </div>
 
   <!-- S4 : l'app -->
@@ -105,7 +106,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-f
 
   <!-- S6 : le twist -->
   <div class="scene" id="s6">
-    <div class="c h2" id="s6a" style="top:330px;color:var(--mute)">Peut-être pas<br><span class="mark" style="color:var(--ink)">le premier<i id="strike" style="bottom:42%;height:12px;background:var(--p)"></i></span> café<br>payé en ligne…</div>
+    <div class="c h2" id="s6a" style="top:330px;color:var(--mute)">Peut-être pas<br><span class="mark" style="color:var(--ink)">le premier<i id="strike" style="bottom:42%;height:12px;background:var(--p)"></i></span> café<br>payé en ligne<br><span style="color:var(--ink)">en Algérie</span>…</div>
     <div class="c h2" id="s6b" style="top:800px">Mais pour beaucoup<br>d'entre vous,</div>
     <div class="c h1" id="s6c" style="top:1020px">ce sera la<br><span class="mark red">première fois.<i id="s6m"></i></span></div>
   </div>
@@ -170,9 +171,9 @@ pop('#s2c',6.6);
 // S3 8.6 – 13.4
 scene('#s3',8.6,13.4);
 fadeUp('#s3a',8.7,.5,30);
-['#w1','#w2','#w3','#w4','#w5','#w6','#w7','#w8'].forEach((w,i)=>A(w,[{opacity:0,transform:'translateY(50px) scale(.8)'},{opacity:1,transform:'none'}],9.1+i*.17,.45,BK));
-A('#q',[{opacity:0,transform:'scale(0) rotate(-40deg)'},{opacity:1,transform:'scale(1) rotate(8deg)'}],10.6,.7,BK);
-A('#q',[{transform:'scale(1) rotate(8deg)'},{transform:'scale(1.06) rotate(-6deg)'},{transform:'scale(1) rotate(8deg)'}],11.3,1.1,'ease-in-out','forwards',Infinity);
+['#w1','#w2','#w3','#w4','#w5','#w6','#w7','#w8','#w9','#w10'].forEach((w,i)=>A(w,[{opacity:0,transform:'translateY(50px) scale(.8)'},{opacity:1,transform:'none'}],9.1+i*.17,.45,BK));
+A('#q',[{opacity:0,transform:'scale(0) rotate(-40deg)'},{opacity:1,transform:'scale(1) rotate(8deg)'}],10.9,.7,BK);
+A('#q',[{transform:'scale(1) rotate(8deg)'},{transform:'scale(1.06) rotate(-6deg)'},{transform:'scale(1) rotate(8deg)'}],11.6,1.1,'ease-in-out','forwards',Infinity);
 
 // S4 13.4 – 20.4
 scene('#s4',13.4,20.4);
